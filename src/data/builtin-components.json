@@ -1,0 +1,92 @@
+[
+  {
+    "id": "a8f3c5e1-4b2d-4c9a-8e7f-1d6b9c3a5e2f",
+    "name": "Integral Rice (Brown Rice)",
+    "carbs": 77.2,
+    "fat": 2.9,
+    "fiber": 3.5,
+    "protein": 7.9,
+    "recommendedFraction": 1.0,
+    "dataSource": "USDA FoodData Central"
+  },
+  {
+    "id": "b2e9d7f3-6a4c-4e8b-9f1a-2c5d8e4b7a3d",
+    "name": "Azuki Bean",
+    "carbs": 62.9,
+    "fat": 0.5,
+    "fiber": 12.7,
+    "protein": 19.9,
+    "recommendedFraction": 1.0,
+    "dataSource": "USDA FoodData Central"
+  },
+  {
+    "id": "c7a2b8d4-3f5e-4d9c-8b6a-1e4f7c9d2b5a",
+    "name": "Red Kidney Bean",
+    "carbs": 60.0,
+    "fat": 0.8,
+    "fiber": 15.2,
+    "protein": 23.6,
+    "recommendedFraction": 1.0,
+    "dataSource": "USDA FoodData Central"
+  },
+  {
+    "id": "d3f8e1c5-2a6b-4e7d-9c8f-3b5a7e2d4c6b",
+    "name": "White Beans",
+    "carbs": 60.3,
+    "fat": 0.9,
+    "fiber": 15.2,
+    "protein": 23.4,
+    "recommendedFraction": 1.0,
+    "dataSource": "USDA FoodData Central"
+  },
+  {
+    "id": "e9d4f2a6-5c3b-4e8a-9f7d-2a6c8e5b4d3f",
+    "name": "Red Lentils",
+    "carbs": 60.1,
+    "fat": 1.1,
+    "fiber": 10.7,
+    "protein": 24.6,
+    "recommendedFraction": 1.0,
+    "dataSource": "USDA FoodData Central"
+  },
+  {
+    "id": "f1a5c8e2-4d7b-4e9c-8f6a-3c5d9e7b2a4f",
+    "name": "Green Lentils",
+    "carbs": 60.1,
+    "fat": 1.1,
+    "fiber": 10.7,
+    "protein": 25.8,
+    "recommendedFraction": 1.0,
+    "dataSource": "USDA FoodData Central"
+  },
+  {
+    "id": "a4e7b9d3-6c2f-4e8a-9d5b-1f3c8e6a4b7d",
+    "name": "Oat",
+    "carbs": 66.3,
+    "fat": 6.9,
+    "fiber": 10.6,
+    "protein": 16.9,
+    "recommendedFraction": 1.0,
+    "dataSource": "USDA FoodData Central"
+  },
+  {
+    "id": "b8c5e1f4-3a7d-4e9b-8f2c-6d9a5e3b7c1f",
+    "name": "Barley",
+    "carbs": 73.5,
+    "fat": 2.3,
+    "fiber": 17.3,
+    "protein": 12.5,
+    "recommendedFraction": 1.0,
+    "dataSource": "USDA FoodData Central"
+  },
+  {
+    "id": "c2d9f5a7-4e8b-4d6c-9f3a-5b7e1c8d4a6f",
+    "name": "Spelt",
+    "carbs": 70.2,
+    "fat": 2.4,
+    "fiber": 10.7,
+    "protein": 14.6,
+    "recommendedFraction": 1.0,
+    "dataSource": "USDA FoodData Central"
+  }
+]
