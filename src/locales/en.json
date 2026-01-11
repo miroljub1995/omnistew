@@ -23,7 +23,7 @@
   "components.table.fat": "Fat",
   "components.table.fiber": "Fiber",
   "components.table.protein": "Protein",
-  "components.table.fraction": "Fraction",
+  "components.table.allocation": "Allocation",
   "components.table.weight": "Weight",
   "components.table.include": "Include",
   "components.table.status": "Status",
@@ -51,8 +51,8 @@
   "components.modal.custom.fat": "Fat (g/100g)",
   "components.modal.custom.fiber": "Fiber (g/100g)",
   "components.modal.custom.protein": "Protein (g/100g)",
-  "components.modal.custom.fraction": "Fraction",
-  "components.modal.custom.fractionPlaceholder": "1.0",
+  "components.modal.custom.allocation": "Allocation",
+  "components.modal.custom.allocationPlaceholder": "1.0",
   "components.modal.custom.cancel": "Cancel",
   "components.modal.custom.add": "Add Component",
   
@@ -77,6 +77,6 @@
   "shopping.empty.title": "All components are available!",
   "shopping.empty.description": "Mark components as \"Missing\" to add them to your shopping list",
   "shopping.itemsCount": "{count} item to buy | {count} items to buy",
-  "shopping.fraction": "Fraction:",
+  "shopping.allocation": "Allocation:",
   "shopping.markBought": "Mark Bought"
 }

@@ -59,7 +59,7 @@
             <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden lg:table-cell bg-gray-50">{{ $t('components.table.fat') }}<br/><span class="font-normal">{{ $t('components.table.per100g') }}</span></th>
             <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden lg:table-cell bg-gray-50">{{ $t('components.table.fiber') }}<br/><span class="font-normal">{{ $t('components.table.per100g') }}</span></th>
             <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden lg:table-cell bg-gray-50">{{ $t('components.table.protein') }}<br/><span class="font-normal">{{ $t('components.table.per100g') }}</span></th>
-            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 bg-gray-50">{{ $t('components.table.fraction') }}</th>
+            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 bg-gray-50">{{ $t('components.table.allocation') }}</th>
             <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 bg-gray-50">{{ $t('components.table.weight') }}<br/><span class="font-normal">({{ store.getWeightUnit() }})</span></th>
             <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 bg-gray-50">{{ $t('components.table.include') }}</th>
             <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden sm:table-cell bg-gray-50">{{ $t('components.table.status') }}</th>
@@ -86,9 +86,9 @@
             <td class="border-b border-gray-200 p-2 sm:p-3 text-center">
               <input
                 type="number"
-                :value="component.fraction"
+                :value="component.allocation"
                 @input="
-                  store.updateComponentFraction(
+                  store.updateComponentAllocation(
                     component.id,
                     parseFloat(($event.target as HTMLInputElement).value) || 0
                   )
@@ -282,15 +282,15 @@
             </div>
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1 text-gray-600">{{ $t('components.modal.custom.fraction') }}</label>
+            <label class="block text-xs font-semibold mb-1 text-gray-600">{{ $t('components.modal.custom.allocation') }}</label>
             <input
-              v-model.number="customForm.fraction"
+              v-model.number="customForm.allocation"
               type="number"
               step="0.1"
               min="0.1"
               required
               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:border-blue-400 focus:ring-1 focus:ring-blue-200 outline-none transition"
-              :placeholder="$t('components.modal.custom.fractionPlaceholder')"
+              :placeholder="$t('components.modal.custom.allocationPlaceholder')"
             />
           </div>
           <div class="flex gap-2 mt-4">
@@ -332,7 +332,7 @@ const customForm = ref({
   fat: 0,
   fiber: 0,
   protein: 0,
-  fraction: 1.0,
+  allocation: 1.0,
 })
 
 const getComponentName = (component: any) => {
@@ -358,7 +358,7 @@ const addCustom = () => {
     customForm.value.fat,
     customForm.value.fiber,
     customForm.value.protein,
-    customForm.value.fraction
+    customForm.value.allocation
   )
   // Reset form
   customForm.value = {
@@ -367,7 +367,7 @@ const addCustom = () => {
     fat: 0,
     fiber: 0,
     protein: 0,
-    fraction: 1.0,
+    allocation: 1.0,
   }
   showCustomModal.value = false
 }

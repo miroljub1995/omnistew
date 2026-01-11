@@ -23,7 +23,7 @@
   "components.table.fat": "Masti",
   "components.table.fiber": "Vlakna",
   "components.table.protein": "Proteini",
-  "components.table.fraction": "Udeo",
+  "components.table.allocation": "Udeo",
   "components.table.weight": "Težina",
   "components.table.include": "Uključi",
   "components.table.status": "Status",
@@ -51,8 +51,8 @@
   "components.modal.custom.fat": "Masti (g/100g)",
   "components.modal.custom.fiber": "Vlakna (g/100g)",
   "components.modal.custom.protein": "Proteini (g/100g)",
-  "components.modal.custom.fraction": "Udeo",
-  "components.modal.custom.fractionPlaceholder": "1.0",
+  "components.modal.custom.allocation": "Udeo",
+  "components.modal.custom.allocationPlaceholder": "1.0",
   "components.modal.custom.cancel": "Otkaži",
   "components.modal.custom.add": "Dodaj komponentu",
   
@@ -77,6 +77,6 @@
   "shopping.empty.title": "Sve komponente su dostupne!",
   "shopping.empty.description": "Označite komponente kao \"Nedostaje\" da biste ih dodali na listu za kupovinu",
   "shopping.itemsCount": "{count} stavka za kupovinu | {count} stavke za kupovinu | {count} stavki za kupovinu",
-  "shopping.fraction": "Udeo:",
+  "shopping.allocation": "Udeo:",
   "shopping.markBought": "Označi kao kupljeno"
 }

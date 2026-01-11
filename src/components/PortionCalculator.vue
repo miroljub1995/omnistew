@@ -31,7 +31,7 @@
           class="w-full max-w-md px-3 py-2 border border-gray-300 rounded-lg text-sm focus:border-blue-400 focus:ring-1 focus:ring-blue-200 outline-none transition"
         />
         <p class="text-xs text-gray-600 mt-2">
-          Total fraction sum: <span class="text-gray-700 font-medium">{{ store.totalFractionSum.toFixed(2) }}</span>
+          Total allocation sum: <span class="text-gray-700 font-medium">{{ store.totalAllocationSum.toFixed(2) }}</span>
         </p>
       </div>
 
@@ -45,7 +45,7 @@
             <thead>
               <tr class="bg-gray-50">
                 <th class="border-b border-gray-200 px-3 py-2 text-left text-xs font-semibold text-gray-600">Component</th>
-                <th class="border-b border-gray-200 px-3 py-2 text-center text-xs font-semibold text-gray-600">Fraction</th>
+                <th class="border-b border-gray-200 px-3 py-2 text-center text-xs font-semibold text-gray-600">Allocation</th>
                 <th class="border-b border-gray-200 px-3 py-2 text-center text-xs font-semibold text-gray-600">
                   Weight<br/><span class="text-xs font-normal">({{ store.getWeightUnit() }})</span>
                 </th>
@@ -71,7 +71,7 @@
                     (Missing)
                   </span>
                 </td>
-                <td class="border-b border-gray-200 px-3 py-2 text-center font-medium text-gray-700 text-sm">{{ item.fraction }}</td>
+                <td class="border-b border-gray-200 px-3 py-2 text-center font-medium text-gray-700 text-sm">{{ item.allocation }}</td>
                 <td class="border-b border-gray-200 px-3 py-2 text-center font-semibold text-gray-800 text-sm">
                   {{ store.formatWeight(item.weight) }}
                 </td>

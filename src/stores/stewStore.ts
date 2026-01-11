@@ -11,7 +11,7 @@ export interface Component {
   fat: number // per 100g
   fiber: number // per 100g
   protein: number // per 100g
-  fraction: number
+  allocation: number
   isMissing: boolean
   isCustom: boolean
   isIncluded: boolean
@@ -24,7 +24,7 @@ interface BuiltinComponent {
   fat: number
   fiber: number
   protein: number
-  recommendedFraction: number
+  recommendedAllocation: number
 }
 
 const GRAMS_TO_OZ = 0.035274
@@ -71,21 +71,21 @@ export const useStewStore = defineStore('stew', () => {
     )
   })
 
-  // Computed: total fraction sum
-  const totalFractionSum = computed(() => {
+  // Computed: total allocation sum
+  const totalAllocationSum = computed(() => {
     return components.value
       .filter(c => c.isIncluded)
-      .reduce((sum, c) => sum + c.fraction, 0)
+      .reduce((sum, c) => sum + c.allocation, 0)
   })
 
   // Computed: component weights
   const componentWeights = computed(() => {
-    if (totalFractionSum.value === 0) return []
+    if (totalAllocationSum.value === 0) return []
     return components.value
       .filter(c => c.isIncluded)
       .map(c => ({
         ...c,
-        weight: (c.fraction / totalFractionSum.value) * totalWeight.value,
+        weight: (c.allocation / totalAllocationSum.value) * totalWeight.value,
       }))
   })
 
@@ -129,7 +129,7 @@ export const useStewStore = defineStore('stew', () => {
       fat: builtinComp.fat,
       fiber: builtinComp.fiber,
       protein: builtinComp.protein,
-      fraction: builtinComp.recommendedFraction,
+      allocation: builtinComp.recommendedAllocation,
       isMissing: false,
       isCustom: false,
       isIncluded: true,
@@ -145,7 +145,7 @@ export const useStewStore = defineStore('stew', () => {
     fat: number,
     fiber: number,
     protein: number,
-    fraction: number = 1.0
+    allocation: number = 1.0
   ) => {
     const newComponent: Component = {
       id: `custom-${Date.now()}`,
@@ -154,7 +154,7 @@ export const useStewStore = defineStore('stew', () => {
       fat,
       fiber,
       protein,
-      fraction,
+      allocation,
       isMissing: false,
       isCustom: true,
       isIncluded: true,
@@ -169,10 +169,10 @@ export const useStewStore = defineStore('stew', () => {
     saveToStorage()
   }
 
-  const updateComponentFraction = (id: string, fraction: number) => {
+  const updateComponentAllocation = (id: string, allocation: number) => {
     const component = components.value.find(c => c.id === id)
     if (component) {
-      component.fraction = fraction
+      component.allocation = allocation
       saveToStorage()
     }
   }
@@ -212,7 +212,7 @@ export const useStewStore = defineStore('stew', () => {
     component.fat = builtin.fat
     component.fiber = builtin.fiber
     component.protein = builtin.protein
-    component.fraction = builtin.recommendedFraction
+    component.allocation = builtin.recommendedAllocation
     saveToStorage()
   }
 
@@ -226,7 +226,7 @@ export const useStewStore = defineStore('stew', () => {
       component.fat !== builtin.fat ||
       component.fiber !== builtin.fiber ||
       component.protein !== builtin.protein ||
-      component.fraction !== builtin.recommendedFraction
+      component.allocation !== builtin.recommendedAllocation
     )
   }
 
@@ -270,7 +270,7 @@ export const useStewStore = defineStore('stew', () => {
     locale,
     // Computed
     availableBuiltins,
-    totalFractionSum,
+    totalAllocationSum,
     componentWeights,
     totalNutrition,
     missingComponents,
@@ -278,7 +278,7 @@ export const useStewStore = defineStore('stew', () => {
     addBuiltinComponent,
     addCustomComponent,
     removeComponent,
-    updateComponentFraction,
+    updateComponentAllocation,
     toggleComponentMissing,
     toggleComponentIncluded,
     markComponentBought,

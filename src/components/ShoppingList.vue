@@ -39,7 +39,7 @@
           <div class="flex-1">
             <div class="font-medium text-sm text-gray-800">{{ getComponentName(component) }}</div>
             <div class="text-xs text-gray-500 mt-1 flex flex-wrap gap-1.5">
-              <span class="bg-gray-100 px-2 py-0.5 rounded"><strong>{{ $t('shopping.fraction') }}</strong> {{ component.fraction }}</span>
+              <span class="bg-gray-100 px-2 py-0.5 rounded"><strong>{{ $t('shopping.allocation') }}</strong> {{ component.allocation }}</span>
               <span class="bg-gray-100 px-2 py-0.5 rounded"><strong>{{ $t('components.nutrients.carbs') }}</strong> {{ component.carbs }}g</span>
               <span class="bg-gray-100 px-2 py-0.5 rounded"><strong>{{ $t('components.nutrients.fat') }}</strong> {{ component.fat }}g</span>
               <span class="bg-gray-100 px-2 py-0.5 rounded"><strong>{{ $t('components.nutrients.fiber') }}</strong> {{ component.fiber }}g</span>
