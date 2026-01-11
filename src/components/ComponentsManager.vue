@@ -3,7 +3,7 @@
     <div class="flex items-center gap-2 mb-4 sm:mb-5">
       <div class="text-xl sm:text-2xl">🧪</div>
       <h2 class="text-lg sm:text-2xl font-semibold text-gray-700">
-        Components Management
+        {{ $t('components.title') }}
       </h2>
     </div>
 
@@ -14,20 +14,20 @@
         @click="showBuiltinsModal = true"
         class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm hover:shadow transition-all duration-200"
       >
-        Add from Builtins
+        {{ $t('components.addFromBuiltins') }}
       </button>
       <button
         @click="showCustomModal = true"
         class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm hover:shadow transition-all duration-200"
       >
-        Add Custom Component
+        {{ $t('components.addCustom') }}
       </button>
     </div>
 
     <!-- Total Weight Input -->
     <div v-if="store.components.length > 0" class="bg-gray-50 p-3 sm:p-4 rounded-lg border border-gray-200 mb-4 sm:mb-5">
       <label class="block text-sm font-semibold mb-2 text-gray-700">
-        Total Stew Components Weight ({{ store.getWeightUnit() }})
+        {{ $t('components.totalWeight') }} ({{ store.getWeightUnit() }})
       </label>
       <input
         :value="
@@ -46,36 +46,36 @@
     <!-- Components List -->
     <div v-if="store.components.length === 0" class="text-center py-10 px-6 bg-gray-50 rounded-lg border border-gray-200">
       <div class="text-4xl mb-3">🍽️</div>
-      <p class="text-gray-600 text-sm font-medium">No components added yet</p>
-      <p class="text-gray-500 text-xs mt-1">Add some from builtins or create custom ones</p>
+      <p class="text-gray-600 text-sm font-medium">{{ $t('components.empty.title') }}</p>
+      <p class="text-gray-500 text-xs mt-1">{{ $t('components.empty.description') }}</p>
     </div>
 
     <div v-else class="overflow-x-auto rounded-lg border border-gray-200 max-h-[70vh] overflow-y-auto">
       <table class="w-full border-collapse">
         <thead class="sticky top-0 z-10">
           <tr class="bg-gray-50">
-            <th class="border-b border-gray-200 p-2 sm:p-3 text-left text-xs font-semibold text-gray-600 bg-gray-50">Name</th>
-            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden lg:table-cell bg-gray-50">Carbs<br/><span class="font-normal">(g/100g)</span></th>
-            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden lg:table-cell bg-gray-50">Fat<br/><span class="font-normal">(g/100g)</span></th>
-            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden lg:table-cell bg-gray-50">Fiber<br/><span class="font-normal">(g/100g)</span></th>
-            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden lg:table-cell bg-gray-50">Protein<br/><span class="font-normal">(g/100g)</span></th>
-            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 bg-gray-50">Fraction</th>
-            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 bg-gray-50">Weight<br/><span class="font-normal">({{ store.getWeightUnit() }})</span></th>
-            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 bg-gray-50">Include</th>
-            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden sm:table-cell bg-gray-50">Status</th>
-            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 bg-gray-50">Actions</th>
+            <th class="border-b border-gray-200 p-2 sm:p-3 text-left text-xs font-semibold text-gray-600 bg-gray-50">{{ $t('components.table.name') }}</th>
+            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden lg:table-cell bg-gray-50">{{ $t('components.table.carbs') }}<br/><span class="font-normal">{{ $t('components.table.per100g') }}</span></th>
+            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden lg:table-cell bg-gray-50">{{ $t('components.table.fat') }}<br/><span class="font-normal">{{ $t('components.table.per100g') }}</span></th>
+            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden lg:table-cell bg-gray-50">{{ $t('components.table.fiber') }}<br/><span class="font-normal">{{ $t('components.table.per100g') }}</span></th>
+            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden lg:table-cell bg-gray-50">{{ $t('components.table.protein') }}<br/><span class="font-normal">{{ $t('components.table.per100g') }}</span></th>
+            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 bg-gray-50">{{ $t('components.table.fraction') }}</th>
+            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 bg-gray-50">{{ $t('components.table.weight') }}<br/><span class="font-normal">({{ store.getWeightUnit() }})</span></th>
+            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 bg-gray-50">{{ $t('components.table.include') }}</th>
+            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 hidden sm:table-cell bg-gray-50">{{ $t('components.table.status') }}</th>
+            <th class="border-b border-gray-200 p-2 sm:p-3 text-center text-xs font-semibold text-gray-600 bg-gray-50">{{ $t('components.table.actions') }}</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="component in store.components" :key="component.id" class="hover:bg-gray-50 transition-colors">
             <td class="border-b border-gray-200 p-2 sm:p-3">
               <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
-                <span class="text-xs sm:text-sm font-medium text-gray-700">{{ component.name }}</span>
+                <span class="text-xs sm:text-sm font-medium text-gray-700">{{ getComponentName(component) }}</span>
                 <span
                   v-if="component.isCustom"
                   class="text-xs bg-purple-50 text-purple-700 px-2 py-0.5 rounded font-medium border border-purple-200 w-fit"
                 >
-                  Custom
+                  {{ $t('components.badge.custom') }}
                 </span>
               </div>
             </td>
@@ -111,7 +111,7 @@
                     : 'bg-gray-50 text-gray-600 hover:bg-gray-100 border border-gray-300',
                 ]"
               >
-                {{ component.isIncluded ? 'Included' : 'Excluded' }}
+                {{ component.isIncluded ? $t('components.button.included') : $t('components.button.excluded') }}
               </button>
             </td>
             <td class="border-b border-gray-200 p-2 sm:p-3 text-center hidden sm:table-cell">
@@ -124,7 +124,7 @@
                     : 'bg-green-50 text-green-700 hover:bg-green-100 border border-green-200',
                 ]"
               >
-                {{ component.isMissing ? 'Missing' : 'Available' }}
+                {{ component.isMissing ? $t('components.button.missing') : $t('components.button.available') }}
               </button>
             </td>
             <td class="border-b border-gray-200 p-2 sm:p-3 text-center">
@@ -133,15 +133,15 @@
                   v-if="!component.isCustom && store.isComponentDifferentFromBuiltin(component)"
                   @click="store.syncFromBuiltin(component.id)"
                   class="bg-blue-600 hover:bg-blue-700 text-white px-2 sm:px-3 py-1 rounded text-xs font-medium shadow-sm hover:shadow transition whitespace-nowrap"
-                  title="Sync values from builtin defaults"
+                  :title="$t('components.button.syncTooltip')"
                 >
-                  Sync
+                  {{ $t('components.button.sync') }}
                 </button>
                 <button
                   @click="store.removeComponent(component.id)"
                   class="bg-red-600 hover:bg-red-700 text-white px-2 sm:px-3 py-1 rounded text-xs font-medium shadow-sm hover:shadow transition"
                 >
-                  Del
+                  {{ $t('components.button.delete') }}
                 </button>
               </div>
             </td>
@@ -149,22 +149,22 @@
         </tbody>
         <tfoot>
           <tr class="bg-gray-100 border-t-2 border-gray-300 font-semibold">
-            <td class="p-2 sm:p-3 text-xs sm:text-sm text-gray-700">Total Nutrition</td>
+            <td class="p-2 sm:p-3 text-xs sm:text-sm text-gray-700">{{ $t('components.table.totalNutrition') }}</td>
             <td class="p-2 sm:p-3 text-center text-xs sm:text-sm text-gray-800 hidden lg:table-cell">
               <span class="text-xs sm:text-sm text-gray-500 font-normal">{{ (store.totalNutrition.carbs / store.totalWeight * 100).toFixed(1) }}g</span><br/>
-              <span class="text-xs sm:text-sm font-bold">({{ store.totalNutrition.carbs.toFixed(1) }}g total)</span>
+              <span class="text-xs sm:text-sm font-bold">({{ store.totalNutrition.carbs.toFixed(1) }}g {{ $t('components.table.total') }})</span>
             </td>
             <td class="p-2 sm:p-3 text-center text-xs sm:text-sm text-gray-800 hidden lg:table-cell">
               <span class="text-xs sm:text-sm text-gray-500 font-normal">{{ (store.totalNutrition.fat / store.totalWeight * 100).toFixed(1) }}g</span><br/>
-              <span class="text-xs sm:text-sm font-bold">({{ store.totalNutrition.fat.toFixed(1) }}g total)</span>
+              <span class="text-xs sm:text-sm font-bold">({{ store.totalNutrition.fat.toFixed(1) }}g {{ $t('components.table.total') }})</span>
             </td>
             <td class="p-2 sm:p-3 text-center text-xs sm:text-sm text-gray-800 hidden lg:table-cell">
               <span class="text-xs sm:text-sm text-gray-500 font-normal">{{ (store.totalNutrition.fiber / store.totalWeight * 100).toFixed(1) }}g</span><br/>
-              <span class="text-xs sm:text-sm font-bold">({{ store.totalNutrition.fiber.toFixed(1) }}g total)</span>
+              <span class="text-xs sm:text-sm font-bold">({{ store.totalNutrition.fiber.toFixed(1) }}g {{ $t('components.table.total') }})</span>
             </td>
             <td class="p-2 sm:p-3 text-center text-xs sm:text-sm text-gray-800 hidden lg:table-cell">
               <span class="text-xs sm:text-sm text-gray-500 font-normal">{{ (store.totalNutrition.protein / store.totalWeight * 100).toFixed(1) }}g</span><br/>
-              <span class="text-xs sm:text-sm font-bold">({{ store.totalNutrition.protein.toFixed(1) }}g total)</span>
+              <span class="text-xs sm:text-sm font-bold">({{ store.totalNutrition.protein.toFixed(1) }}g {{ $t('components.table.total') }})</span>
             </td>
             <td class="p-2 sm:p-3"></td>
             <td class="p-2 sm:p-3"></td>
@@ -185,7 +185,7 @@
       >
         <div class="bg-white rounded-xl p-6 max-w-xl w-full mx-4 shadow-lg">
           <h3 class="text-xl font-semibold mb-4 text-gray-700">
-            Add from Builtins
+            {{ $t('components.modal.builtins.title') }}
           </h3>
           <div class="space-y-2 max-h-96 overflow-y-auto overflow-x-hidden pr-2">
             <button
@@ -194,12 +194,12 @@
               @click="addBuiltin(builtin.id)"
               class="w-full text-left px-4 py-3 border border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-all"
             >
-              <div class="font-medium text-sm text-gray-700">{{ builtin.name }}</div>
+              <div class="font-medium text-sm text-gray-700">{{ getBuiltinName(builtin) }}</div>
               <div class="text-xs text-gray-500 mt-1 flex flex-wrap gap-2">
-                <span><strong>C:</strong> {{ builtin.carbs }}g</span>
-                <span><strong>F:</strong> {{ builtin.fat }}g</span>
-                <span><strong>Fb:</strong> {{ builtin.fiber }}g</span>
-                <span><strong>P:</strong> {{ builtin.protein }}g</span>
+                <span><strong>{{ $t('components.nutrients.carbs') }}</strong> {{ builtin.carbs }}g</span>
+                <span><strong>{{ $t('components.nutrients.fat') }}</strong> {{ builtin.fat }}g</span>
+                <span><strong>{{ $t('components.nutrients.fiber') }}</strong> {{ builtin.fiber }}g</span>
+                <span><strong>{{ $t('components.nutrients.protein') }}</strong> {{ builtin.protein }}g</span>
               </div>
             </button>
           </div>
@@ -207,7 +207,7 @@
             @click="showBuiltinsModal = false"
             class="mt-4 w-full bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition"
           >
-            Cancel
+            {{ $t('components.modal.builtins.cancel') }}
           </button>
         </div>
       </div>
@@ -222,22 +222,22 @@
       >
         <div class="bg-white rounded-xl p-6 max-w-xl w-full mx-4 shadow-lg">
           <h3 class="text-xl font-semibold mb-4 text-gray-700">
-            Add Custom Component
+            {{ $t('components.modal.custom.title') }}
           </h3>
           <form @submit.prevent="addCustom" class="space-y-4">
           <div>
-            <label class="block text-xs font-semibold mb-1 text-gray-600">Component Name</label>
+            <label class="block text-xs font-semibold mb-1 text-gray-600">{{ $t('components.modal.custom.name') }}</label>
             <input
               v-model="customForm.name"
               type="text"
               required
               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:border-blue-400 focus:ring-1 focus:ring-blue-200 outline-none transition"
-              placeholder="e.g., Quinoa"
+              :placeholder="$t('components.modal.custom.namePlaceholder')"
             />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold mb-1 text-gray-600">Carbs (g/100g)</label>
+              <label class="block text-xs font-semibold mb-1 text-gray-600">{{ $t('components.modal.custom.carbs') }}</label>
               <input
                 v-model.number="customForm.carbs"
                 type="number"
@@ -248,7 +248,7 @@
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold mb-1 text-gray-600">Fat (g/100g)</label>
+              <label class="block text-xs font-semibold mb-1 text-gray-600">{{ $t('components.modal.custom.fat') }}</label>
               <input
                 v-model.number="customForm.fat"
                 type="number"
@@ -259,7 +259,7 @@
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold mb-1 text-gray-600">Fiber (g/100g)</label>
+              <label class="block text-xs font-semibold mb-1 text-gray-600">{{ $t('components.modal.custom.fiber') }}</label>
               <input
                 v-model.number="customForm.fiber"
                 type="number"
@@ -270,7 +270,7 @@
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold mb-1 text-gray-600">Protein (g/100g)</label>
+              <label class="block text-xs font-semibold mb-1 text-gray-600">{{ $t('components.modal.custom.protein') }}</label>
               <input
                 v-model.number="customForm.protein"
                 type="number"
@@ -282,7 +282,7 @@
             </div>
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1 text-gray-600">Fraction</label>
+            <label class="block text-xs font-semibold mb-1 text-gray-600">{{ $t('components.modal.custom.fraction') }}</label>
             <input
               v-model.number="customForm.fraction"
               type="number"
@@ -290,7 +290,7 @@
               min="0.1"
               required
               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:border-blue-400 focus:ring-1 focus:ring-blue-200 outline-none transition"
-              placeholder="1.0"
+              :placeholder="$t('components.modal.custom.fractionPlaceholder')"
             />
           </div>
           <div class="flex gap-2 mt-4">
@@ -299,13 +299,13 @@
               @click="showCustomModal = false"
               class="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-700 font-medium hover:bg-gray-50 transition-colors"
             >
-              Cancel
+              {{ $t('components.modal.custom.cancel') }}
             </button>
             <button
               type="submit"
               class="flex-1 px-4 py-2 bg-blue-600 text-white text-sm rounded-lg font-medium hover:bg-blue-700 transition-colors shadow-sm"
             >
-              Add Component
+              {{ $t('components.modal.custom.add') }}
             </button>
           </div>
         </form>
@@ -317,8 +317,10 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useStewStore } from '@/stores/stewStore'
 
+const { t } = useI18n()
 const store = useStewStore()
 
 const showBuiltinsModal = ref(false)
@@ -332,6 +334,17 @@ const customForm = ref({
   protein: 0,
   fraction: 1.0,
 })
+
+const getComponentName = (component: any) => {
+  if (component.isCustom) {
+    return component.name
+  }
+  return t(`components.builtins.items.${component.id}`)
+}
+
+const getBuiltinName = (builtin: any) => {
+  return t(`components.builtins.items.${builtin.id}`)
+}
 
 const addBuiltin = (id: string) => {
   store.addBuiltinComponent(id)

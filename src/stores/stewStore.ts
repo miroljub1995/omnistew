@@ -34,6 +34,7 @@ export const useStewStore = defineStore('stew', () => {
   const components = ref<Component[]>([])
   const unitSystem = ref<UnitSystem>('EU')
   const totalWeight = ref<number>(100) // default 100g
+  const locale = ref<string>('en')
 
   // Load from localStorage on init
   const loadFromStorage = () => {
@@ -43,6 +44,7 @@ export const useStewStore = defineStore('stew', () => {
       components.value = data.components || []
       unitSystem.value = data.unitSystem || 'EU'
       totalWeight.value = data.totalWeight || 100
+      locale.value = data.locale || 'en'
     }
   }
 
@@ -54,6 +56,7 @@ export const useStewStore = defineStore('stew', () => {
         components: components.value,
         unitSystem: unitSystem.value,
         totalWeight: totalWeight.value,
+        locale: locale.value,
       })
     )
   }
@@ -237,6 +240,11 @@ export const useStewStore = defineStore('stew', () => {
     saveToStorage()
   }
 
+  const setLocale = (newLocale: string) => {
+    locale.value = newLocale
+    saveToStorage()
+  }
+
   // Unit conversion utilities
   const convertWeight = (grams: number): number => {
     return unitSystem.value === 'US' ? grams * GRAMS_TO_OZ : grams
@@ -259,6 +267,7 @@ export const useStewStore = defineStore('stew', () => {
     components,
     unitSystem,
     totalWeight,
+    locale,
     // Computed
     availableBuiltins,
     totalFractionSum,
@@ -276,6 +285,7 @@ export const useStewStore = defineStore('stew', () => {
     syncFromBuiltin,
     setUnitSystem,
     setTotalWeight,
+    setLocale,
     // Utilities
     convertWeight,
     getWeightUnit,
